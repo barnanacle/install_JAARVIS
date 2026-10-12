@@ -7,6 +7,7 @@
 ```sh
 PYTHONDONTWRITEBYTECODE=1 python3 dev/tests/test_runtime_install.py
 PYTHONDONTWRITEBYTECODE=1 python3 dev/tests/test_pii_rules.py
+PYTHONDONTWRITEBYTECODE=1 python3 dev/tests/test_community_connector.py
 ```
 
 Windows에서는 실행 가능한 Python 3 명령(`py -3` 또는 `python`)을 사용합니다. 테스트는 임시 폴더의 합성 자료만 사용하고, 설치 파일 대조·기존 파일 보존·문서/개발 자료 제외·개인 자료 읽기 제외를 확인합니다.

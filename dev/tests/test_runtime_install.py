@@ -146,6 +146,16 @@ def main() -> int:
         assert {p.name for p in target.iterdir() if p.is_dir() and p.name[0].isdigit()} == set(SOURCE_DIRS)
         assert not (target / ".git").exists()
 
+        # 연결 장치는 설치되지만 설치/상태 조회가 기기 상태·네트워크를 만들지 않는다.
+        before_connector = {p.relative_to(target): p.read_bytes() for p in target.rglob("*") if p.is_file()}
+        output = subprocess.run(
+            [sys.executable, str(target / "tools/community_connector/client.py"), "--root", str(target), "status"],
+            check=True, capture_output=True, text=True,
+        )
+        assert json.loads(output.stdout) == {"initialized": False, "enabled": False, "network_used": False}
+        assert not (target / ".community-wiki").exists()
+        assert before_connector == {p.relative_to(target): p.read_bytes() for p in target.rglob("*") if p.is_file()}
+
         for item in MANIFEST["copy"]:
             source, destination = ROOT / item["source"], target / item["target"]
             files = source.rglob("*") if source.is_dir() else [source]

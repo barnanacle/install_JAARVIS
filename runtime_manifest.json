@@ -2,20 +2,73 @@
   "version": 1,
   "description": "수강생 PC에 설치하는 서류비서 운영 구성. docs(안내·보관)와 dev(개발 테스트), .git은 설치하지 않는다.",
   "copy": [
-    {"source": "AGENTS.md", "target": "AGENTS.md"},
-    {"source": "CLAUDE.md", "target": "CLAUDE.md"},
-    {"source": "사용안내.md", "target": "README.md"},
-    {"source": ".gitignore", "target": ".gitignore"},
-    {"source": "1_자료실", "target": "1_자료실"},
-    {"source": "memory", "target": "memory"},
-    {"source": "tools", "target": "tools"},
-    {"source": "wiki", "target": "wiki"},
-    {"source": "2_서류철", "target": "2_서류철"},
-    {"source": "3_작업실", "target": "3_작업실"},
-    {"source": ".agents/skills/form-template-filler", "target": ".agents/skills/form-template-filler"},
-    {"source": ".agents/skills/form-template-filler/references/implementation-guide.md", "target": "tools/안내_반복서식.md"}
+    {
+      "source": "AGENTS.md",
+      "target": "AGENTS.md"
+    },
+    {
+      "source": "CLAUDE.md",
+      "target": "CLAUDE.md"
+    },
+    {
+      "source": "사용안내.md",
+      "target": "README.md"
+    },
+    {
+      "source": ".gitignore",
+      "target": ".gitignore"
+    },
+    {
+      "source": "1_자료실",
+      "target": "1_자료실"
+    },
+    {
+      "source": "memory",
+      "target": "memory"
+    },
+    {
+      "source": "tools",
+      "target": "tools"
+    },
+    {
+      "source": "wiki",
+      "target": "wiki"
+    },
+    {
+      "source": "2_서류철",
+      "target": "2_서류철"
+    },
+    {
+      "source": "3_작업실",
+      "target": "3_작업실"
+    },
+    {
+      "source": ".agents/skills/form-template-filler",
+      "target": ".agents/skills/form-template-filler"
+    },
+    {
+      "source": ".agents/skills/form-template-filler/references/implementation-guide.md",
+      "target": "tools/안내_반복서식.md"
+    },
+    {
+      "source": ".agents/skills/community-wiki",
+      "target": ".agents/skills/community-wiki"
+    }
   ],
-  "required_directories": ["1_자료실", "2_서류철", "3_작업실", "memory", "tools", "wiki", ".agents/skills/form-template-filler", "tools/opinion_writer", "tools/form_engine", "tools/form_packs/opinion_notice_11"],
+  "required_directories": [
+    "1_자료실",
+    "2_서류철",
+    "3_작업실",
+    "memory",
+    "tools",
+    "wiki",
+    ".agents/skills/form-template-filler",
+    "tools/opinion_writer",
+    "tools/form_engine",
+    "tools/form_packs/opinion_notice_11",
+    "tools/community_connector",
+    ".agents/skills/community-wiki"
+  ],
   "required_files": [
     "AGENTS.md",
     "CLAUDE.md",
@@ -47,8 +100,32 @@
     "tools/opinion_writer/서식/별지_상세의견서_템플릿.docx",
     "tools/opinion_writer/서식/별지11호_의견제출서_공식서식.pdf",
     "tools/opinion_writer/assets/fonts/OFL-NanumMyeongjo.txt",
-    "tools/opinion_writer/assets/fonts/OFL-NanumGothic.txt"
+    "tools/opinion_writer/assets/fonts/OFL-NanumGothic.txt",
+    "tools/community_connector/client.py",
+    "tools/community_connector/README.md",
+    "tools/community_connector/api-contract.md",
+    ".agents/skills/community-wiki/SKILL.md"
   ],
-  "must_not_install": ["dashboard.html", "tools/make_dashboard.py", "tools/dashboard_template.html", "docs", "dev", "tests", "a_설치", "b_시작", "c_도구", "d_사용법", "e_확장", "f_챗지피티"],
-  "never_copy_from_source": [".git", "docs", "dev", "tools/opinion_writer/산출", "tools/opinion_writer/.venv", "tools/form_engine/산출"]
+  "must_not_install": [
+    "dashboard.html",
+    "tools/make_dashboard.py",
+    "tools/dashboard_template.html",
+    "docs",
+    "dev",
+    "tests",
+    "a_설치",
+    "b_시작",
+    "c_도구",
+    "d_사용법",
+    "e_확장",
+    "f_챗지피티"
+  ],
+  "never_copy_from_source": [
+    ".git",
+    "docs",
+    "dev",
+    "tools/opinion_writer/산출",
+    "tools/opinion_writer/.venv",
+    "tools/form_engine/산출"
+  ]
 }

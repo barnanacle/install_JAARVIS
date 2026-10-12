@@ -31,3 +31,6 @@ Thumbs.db
 # Opinion writer cases, generated documents, and local dependencies
 tools/opinion_writer/산출/
 tools/opinion_writer/.venv/
+
+# 공동 위키 기기 인증·상태·공유본 기록은 개인 PC에만 보관
+/.community-wiki/
